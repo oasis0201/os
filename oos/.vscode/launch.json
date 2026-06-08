@@ -1,0 +1,43 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug kernel",
+            "type": "cppdbg",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/src",
+            "miDebuggerServerAddress": "localhost:1234",
+            "miDebuggerPath": "C:/Unix_V6++/MinGW/bin/gdb.exe",
+            "program": "${workspaceFolder}/targets/objs/kernel.exe",
+            "args": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "OOS Run" // 前置任务: 启动 Bochs, 运行 OOS
+        },
+        {
+            "name": "Debug application",
+            "type": "cppdbg",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/src",
+            "miDebuggerServerAddress": "localhost:1234",
+            "miDebuggerPath": "C:/Unix_V6++/MinGW/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "将反汇编风格设置为 att",
+                    "text": "-gdb-set disassembly-flavor att",
+                    "ignoreFailures": true
+                }
+            ],
+            "program": "${workspaceFolder}/src/program/objs/test_getinfo.exe",
+            "args": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "preLaunchTask": "OOS Run" // 前置任务: 启动 Bochs, 运行 OOS
+        }
+    ]
+}
