@@ -1,0 +1,8 @@
+*
+*.*
+
+!*/
+!note/*.md
+!note/img/*
+!docs/*.pdf
+!oos/**/*
